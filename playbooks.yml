@@ -72,6 +72,22 @@ DRACARYS:
   - reboot.yml
   - glpi.yml
 
+REDIL3:
+  - build.yml
+  - ad-servers.yml
+  - ad-parent_domain.yml
+  - ad-members.yml
+  # enroll the linux work machine (lx01) to redil.local via LDAP/SSSD
+  - ad-enroll_linux.yml
+  - ad-data.yml
+  - ad-gmsa.yml
+  - ad-relations.yml
+  - adcs.yml
+  - ad-acl.yml
+  - servers.yml
+  - security.yml
+  - vulnerabilities.yml
+
 default:
   - build.yml
   - ad-servers.yml

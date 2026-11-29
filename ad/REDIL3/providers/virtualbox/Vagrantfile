@@ -1,0 +1,15 @@
+boxes = [
+  # domain controller redil.local (+ Enterprise CA)
+  { :name => "REDIL3DC01",  :ip => "{{ip_range}}.10", :box => "mayfly/windows_server2019", :os => "windows", :cpus => 4, :mem => 6000},
+  # tier1 member server (Server Admins = local admin, IT Support can RDP)
+  { :name => "REDIL3SRV01", :ip => "{{ip_range}}.21", :box => "mayfly/windows_server2019", :os => "windows", :cpus => 2, :mem => 2048},
+  # TIER 0 member server (NOT a DC) - computer object lives in OU=Tier0
+  { :name => "REDIL3SRV02", :ip => "{{ip_range}}.22", :box => "mayfly/windows_server2019", :os => "windows", :cpus => 2, :mem => 2048},
+  # tier2 workstation (All Staff may log on)
+  { :name => "REDIL3WS01",  :ip => "{{ip_range}}.23", :box => "mayfly/windows10", :os => "windows", :cpus => 2, :mem => 4000},
+  # tier2 workstation
+  { :name => "REDIL3WS02",  :ip => "{{ip_range}}.24", :box => "mayfly/windows10", :os => "windows", :cpus => 2, :mem => 4000},
+  # linux work machine, enrolled to the domain via LDAP/SSSD
+  { :name => "REDIL3LX01",  :ip => "{{ip_range}}.25", :box => "bento/ubuntu-24.04", :os => "linux", :cpus => 2, :mem => 2048,
+    :forwarded_port => [ {:guest => 22, :host => 2210, :id => "ssh"} ]},
+]
