@@ -639,8 +639,14 @@ WS01 = _workstation("REDIL3WS01", "Ws01-L0cal-Adm1n")
 WS02 = _workstation("REDIL3WS02", "Ws02-L0cal-Adm1n")
 
 # Linux work machine, enrolled to redil.local (realm/SSSD, LDAP auth). Domain
-# users in All Staff may SSH in; IT Support get sudo. Produces Linux PAM/SSSD
-# login events backed by the same directory identities.
+# users may SSH in; admins get sudo. Produces Linux PAM/SSSD login events backed
+# by the same directory identities.
+#
+# IMPORTANT: the sudoers / realm-permit entries are written verbatim as
+# "%<group>" and "realm permit -g <group>", so the group names must contain NO
+# spaces and NO "DOMAIN\" prefix (visudo and the shell would choke). We therefore
+# use two dedicated space-free groups, LinuxAdmins / LinuxUsers (same convention
+# as the DRACARYS lab), nesting the real groups inside them.
 LX01 = {
     "hostname": "REDIL3LX01",
     "type": "server",
@@ -649,8 +655,8 @@ LX01 = {
     "domain": DOMAIN,
     "path": BASE,
     "local_groups": {
-        "sudoers": [f"{NETBIOS}\\IT Support"],
-        "ssh": [f"{NETBIOS}\\All Staff"],
+        "sudoers": ["LinuxAdmins"],
+        "ssh": ["LinuxUsers"],
     },
     "scripts": [],
 }
@@ -667,6 +673,14 @@ if __name__ == "__main__":
         _g["gMSA_HostNames"] = [DC3_HOSTNAME]
     # dedicated OU for the two workstations (OU=Tier0 already exists for srv02)
     dom["organisation_units"]["Workstations"] = {"path": ou_dn("REDIL")}
+
+    # space-free linux access groups (sudo / ssh on lx01). They nest the real
+    # groups so IT Support get sudo and All Staff can log on, while the names
+    # that land in /etc/sudoers and `realm permit -g` stay single-token.
+    dom["groups"]["global"]["LinuxAdmins"] = {
+        "path": ou_path("Groups"), "members": ["IT Support"]}
+    dom["groups"]["global"]["LinuxUsers"] = {
+        "path": ou_path("Groups"), "members": ["All Staff"]}
 
     # add the expanded fleet
     config3["lab"]["hosts"]["srv01"] = SRV01

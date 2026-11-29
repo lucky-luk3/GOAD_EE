@@ -125,10 +125,10 @@
                 "path": "DC=redil,DC=local",
                 "local_groups": {
                     "sudoers": [
-                        "REDIL\\IT Support"
+                        "LinuxAdmins"
                     ],
                     "ssh": [
-                        "REDIL\\All Staff"
+                        "LinuxUsers"
                     ]
                 },
                 "scripts": []
@@ -378,6 +378,18 @@
                         },
                         "Department Heads": {
                             "path": "OU=Distribution,OU=Groups,OU=REDIL,DC=redil,DC=local"
+                        },
+                        "LinuxAdmins": {
+                            "path": "OU=Security,OU=Groups,OU=REDIL,DC=redil,DC=local",
+                            "members": [
+                                "IT Support"
+                            ]
+                        },
+                        "LinuxUsers": {
+                            "path": "OU=Security,OU=Groups,OU=REDIL,DC=redil,DC=local",
+                            "members": [
+                                "All Staff"
+                            ]
                         }
                     },
                     "domainlocal": {}
