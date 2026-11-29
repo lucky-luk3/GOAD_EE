@@ -85,12 +85,9 @@ ws02
 
 [no_update]
 
+; defender left empty on purpose: the windows_defender role uses ServerManager,
+; absent on the Windows 10 workstations. We do not touch Defender in this lab.
 [defender_on]
 [defender_off]
-dc01
-srv01
-srv02
-ws01
-ws02
 
 [extensions]

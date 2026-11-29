@@ -90,14 +90,11 @@ ws02
 ; disable update
 [no_update]
 
-; defender
+; defender — intentionally left empty: we do NOT touch Windows Defender in this
+; lab. The windows_defender role runs Install-WindowsFeature (ServerManager),
+; which does not exist on the Windows 10 workstations and would fail there.
 [defender_on]
 [defender_off]
-dc01
-srv01
-srv02
-ws01
-ws02
 
 ;stay empty until override
 [extensions]
