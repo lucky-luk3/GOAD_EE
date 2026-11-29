@@ -74,6 +74,16 @@ for `lx01`).
 
 ## Deploy
 
+> **Requirement for the Linux host.** `lx01` is reached over SSH with the vagrant
+> password, so the machine that runs Ansible needs `sshpass` (the same GOAD
+> requirement as the ELK extension). On the local provisioner install it first,
+> otherwise `build.yml` fails on `lx01` with *"you must install the sshpass
+> program"*:
+>
+> ```bash
+> sudo apt install -y sshpass
+> ```
+
 ```bash
 ./goad.sh -t install -l REDIL3 -p virtualbox   # or -p vmware
 ```
